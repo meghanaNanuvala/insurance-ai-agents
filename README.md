@@ -38,6 +38,35 @@ python -m src.claims_pipeline.run
 
 Or open the notebooks in VS Code and select the `.venv` kernel.
 
+## Demo UI (Claims Desk)
+
+A React + TypeScript frontend (`web/`) on a FastAPI backend (`src/api/`) that shows the
+claims pipeline working: each agent's step as it happens, the decision, the payout
+printed line by line with the document evidence behind each line, and a human
+approve / override step that is kept in the audit trail.
+
+```bash
+cd web && npm install && npm run build && cd ..   # build the frontend once
+uvicorn src.api.main:app                          # then open http://localhost:8000
+```
+
+For frontend development, run `uvicorn src.api.main:app --reload` and `npm run dev`
+in `web/` (Vite proxies `/api` to the backend).
+
+Two modes:
+
+- **Replay** (default): plays back a recorded real run, free and without an API key.
+  Recordings live in `src/api/recordings/`; re-record with `python -m src.api.record`
+  (calls Claude). A recording is only saved when the run reaches the scenario's
+  expected decision, and the file notes how many attempts that took.
+- **Live**: runs the pipeline on Claude. Set `DEMO_PASSCODE` in `.env` to enable it;
+  the UI asks for the passcode, and only one live run can happen at a time.
+
+Sample claims are in `src/claims_pipeline/scenarios.py`: a standard rear-end collision
+(approved) and a single-car claim with three fraud red flags (escalated to a person).
+You can also run either from the command line:
+`python -m src.claims_pipeline.run fraud_flags`.
+
 ## Note on workflow iteration limits
 
 The seven-agent pipeline needs more workflow iterations than LlamaIndex's

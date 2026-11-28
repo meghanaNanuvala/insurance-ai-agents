@@ -13,3 +13,7 @@ pydantic==2.14.4
 
 # Loads ANTHROPIC_API_KEY from .env
 python-dotenv==1.2.4
+
+# Demo API (src/api)
+fastapi==0.165.0
+uvicorn==0.55.0

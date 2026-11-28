@@ -4,90 +4,39 @@ run.py
 Entry point for the claims processing pipeline.
 
 Usage:
-    python -m src.claims_pipeline.run
+    python -m src.claims_pipeline.run                 # standard collision
+    python -m src.claims_pipeline.run fraud_flags     # claim with fraud red flags
 
-Processes a sample auto collision claim through the 7-agent pipeline.
+Processes a sample claim through the 7-agent pipeline.
 """
 
 import asyncio
 import json
+import sys
 
 from llama_index.core.agent.workflow import AgentWorkflow
 
-from .tools import LABOR_RATE
 from .agents import (
     fnol_agent, parser_agent, coverage_agent,
     fraud_agent, assessment_agent, decision_agent,
     compliance_agent,
 )
+from .scenarios import SCENARIOS, STANDARD_COLLISION
+from .tools import LABOR_RATE
 
-# Sample claim data
-SAMPLE_CLAIM = {
-    "name": "Sarah Chen",
-    "policy_number": "POL-2024-AUTO-78432",
-    "date_of_loss": "2026-04-08",
-    "description": (
-        "Rear-ended a stopped delivery truck on I-95 in "
-        "heavy rain at approximately 2:47 AM. Front bumper "
-        "cracked, headlight broken. Airbags did not deploy. "
-        "Experiencing back pain."
-    ),
-}
+# Kept for backwards compatibility with earlier imports.
+SAMPLE_CLAIM = STANDARD_COLLISION["claim"]
+SAMPLE_POLICY = STANDARD_COLLISION["policy"]
+SAMPLE_DOCUMENTS = STANDARD_COLLISION["documents"]
 
-SAMPLE_POLICY = {
-    "policy_number": "POL-2024-AUTO-78432",
-    "policyholder_name": "Sarah Chen",
-    "inception_date": "2025-01-15",
-    "expiration_date": "2026-07-15",
-    "claim_type": "auto",
-    "coverage_limit": 50000,
-    "deductible": 500,
-    "coverage_sections": "collision coverage",
-    "exclusions": ["racing", "intentional damage"],
-}
-
-SAMPLE_DOCUMENTS = [
-    {
-        "type": "claim_form",
-        "fields": {
-            "claimant": "Sarah Chen",
-            "date": "2026-04-08",
-            "location": "I-95 Northbound, mile marker 42",
-            "description": "Rear-end collision with delivery truck",
-        },
-    },
-    {
-        "type": "photo",
-        "description": (
-            "Front bumper cracked with visible impact marks. "
-            "Right headlight assembly broken. Paint transfer "
-            "from the delivery truck's rear step visible."
-        ),
-    },
-    {
-        "type": "photo",
-        "description": (
-            "Close-up of bumper damage showing crack extending "
-            "approximately 18 inches. Bumper partially detached "
-            "on right side."
-        ),
-    },
-    {
-        "type": "police_report",
-        "summary": (
-            "Report #2026-04-08-5521. Two-vehicle rear-end "
-            "collision. Driver (Chen) struck stopped delivery "
-            "vehicle. Weather: rain. Road conditions: wet. "
-            "No citations issued. No injuries reported at scene."
-        ),
-    },
-]
+# Seven agents each need ~3 workflow iterations (tool call, handoff,
+# response), so LlamaIndex's default max_iterations=20 is too tight.
+MAX_ITERATIONS = 60
 
 
-async def run_claims_pipeline():
-    """Run the full 7-agent claims processing pipeline."""
-
-    workflow = AgentWorkflow(
+def build_workflow(scenario: dict) -> AgentWorkflow:
+    """A fresh 7-agent workflow whose shared state is seeded from a scenario."""
+    return AgentWorkflow(
         agents=[
             fnol_agent, parser_agent, coverage_agent,
             fraud_agent, assessment_agent, decision_agent,
@@ -96,16 +45,20 @@ async def run_claims_pipeline():
         root_agent=fnol_agent.name,
         initial_state={
             "claim": {},
-            "policy": SAMPLE_POLICY,
-            "submitted_documents": SAMPLE_DOCUMENTS,
-            "claims_history": [],  # No prior claims
-            "fnol_date": "2026-04-08",
+            "policy": scenario["policy"],
+            "submitted_documents": scenario["documents"],
+            "claims_history": scenario["claims_history"],
+            "fnol_date": scenario["fnol_date"],
         },
     )
 
+
+async def run_claims_pipeline(scenario: dict = STANDARD_COLLISION):
+    """Run the full 7-agent claims processing pipeline."""
+    workflow = build_workflow(scenario)
     handler = workflow.run(
-        user_msg=json.dumps(SAMPLE_CLAIM),
-        max_iterations=60,
+        user_msg=json.dumps(scenario["claim"]),
+        max_iterations=MAX_ITERATIONS,
     )
 
     # Stream agent transitions (banner only when the agent changes)
@@ -153,5 +106,8 @@ async def run_claims_pipeline():
 
 
 if __name__ == "__main__":
-    print("Processing auto collision claim...\n")
-    asyncio.run(run_claims_pipeline())
+    scenario_id = sys.argv[1] if len(sys.argv) > 1 else STANDARD_COLLISION["id"]
+    if scenario_id not in SCENARIOS:
+        sys.exit(f"Unknown scenario {scenario_id!r}. Choose from: {', '.join(SCENARIOS)}")
+    print(f"Processing claim: {SCENARIOS[scenario_id]['title']}...\n")
+    asyncio.run(run_claims_pipeline(SCENARIOS[scenario_id]))
