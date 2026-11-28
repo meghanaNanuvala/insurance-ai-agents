@@ -1,0 +1,519 @@
+{
+  "scenario": "standard_collision",
+  "model": "claude-opus-5-5",
+  "recorded_at": "2026-11-28T17:32:47.577510+00:00",
+  "attempts_needed": 1,
+  "claim": {
+    "claim_id": "CLM-2026-4B46E621",
+    "policyholder_name": "",
+    "policy_number": "POL-2024-AUTO-78432",
+    "claim_type": "auto",
+    "date_of_loss": "2026-04-08",
+    "description": "Rear-ended a stopped delivery truck on I-95 in heavy rain at approximately 2:47 AM. Front bumper cracked, headlight broken. Airbags did not deploy. Claimant reports back pain.",
+    "status": "approved",
+    "parsed_documents": [
+      {
+        "type": "claim_form",
+        "fields": {
+          "claimant": "Sarah Chen",
+          "date": "2026-04-08",
+          "location": "I-95 Northbound, mile marker 42",
+          "description": "Rear-end collision with delivery truck"
+        }
+      },
+      {
+        "type": "damage_photo",
+        "damage_description": "Front bumper cracked with visible impact marks. Right headlight assembly broken. Paint transfer from the delivery truck's rear step visible."
+      },
+      {
+        "type": "damage_photo",
+        "damage_description": "Close-up of bumper damage showing crack extending approximately 18 inches. Bumper partially detached on right side."
+      },
+      {
+        "type": "police_report",
+        "summary": "Report #2026-04-08-5521. Two-vehicle rear-end collision. Driver (Chen) struck stopped delivery vehicle. Weather: rain. Road conditions: wet. No citations issued. No injuries reported at scene."
+      }
+    ],
+    "audit_log": [
+      {
+        "timestamp": "2026-11-28T17:31:55.534062+00:00",
+        "agent": "FNOLAgent",
+        "action": "Claim created",
+        "detail": "ID: CLM-2026-4B46E621, Type: auto"
+      },
+      {
+        "timestamp": "2026-11-28T17:31:59.976925+00:00",
+        "agent": "DocumentParser",
+        "action": "Parsed 4 documents",
+        "detail": "Types: ['claim_form', 'damage_photo', 'damage_photo', 'police_report']"
+      },
+      {
+        "timestamp": "2026-11-28T17:32:05.187861+00:00",
+        "agent": "CoverageAgent",
+        "action": "Coverage: verified",
+        "detail": "Event covered under collision coverage. Limit: $50,000. Deductible: $500."
+      },
+      {
+        "timestamp": "2026-11-28T17:32:10.159552+00:00",
+        "agent": "FraudScreener",
+        "action": "Score: 0/100. Recommendation: proceed",
+        "detail": "Red flags: []"
+      },
+      {
+        "timestamp": "2026-11-28T17:32:16.854506+00:00",
+        "agent": "AssessmentAgent",
+        "action": "Estimated payout: $3,800",
+        "detail": "min(max(0, $4,300 - $500), $50,000) = $3,800"
+      },
+      {
+        "timestamp": "2026-11-28T17:32:27.640231+00:00",
+        "agent": "DecisionAgent",
+        "action": "Decision: APPROVED",
+        "detail": "Claim approved. Coverage verified under Event covered under collision coverage. Limit: $50,000. Deductible: $500.. Fraud score: 0/100 (low risk). Estimated payout: $3,800 (min(max(0, $4,300 - $500), $50,000) = $3,800). Not covered by this payment, referred separately: Claimant reports back pain."
+      },
+      {
+        "timestamp": "2026-11-28T17:32:36.778232+00:00",
+        "agent": "ComplianceAgent",
+        "action": "PASSED \u2014 evidence checks",
+        "detail": ""
+      }
+    ],
+    "damage_description": "Front bumper cracked with visible impact marks. Right headlight assembly broken. Paint transfer from the delivery truck's rear step visible. Close-up of bumper damage showing crack extending approximately 18 inches. Bumper partially detached on right side.",
+    "coverage_verified": true,
+    "applicable_limit": 50000,
+    "deductible": 500,
+    "exclusions_found": [],
+    "coverage_reasoning": "Event covered under collision coverage. Limit: $50,000. Deductible: $500.",
+    "coverage_reason_codes": [],
+    "coverage_evidence_complete": true,
+    "fraud_score": 0,
+    "red_flags": [],
+    "fraud_recommendation": "proceed",
+    "assessment": {
+      "line_items": [
+        {
+          "item": "Front bumper cover: replace",
+          "parts": 1850,
+          "labor_hours": 9.0,
+          "labor": 1350.0,
+          "refinish": 300,
+          "subtotal": 3500.0,
+          "evidence": [
+            {
+              "document": "document 2 (damage photo)",
+              "excerpt": "Front bumper cracked with visible impact marks."
+            },
+            {
+              "document": "document 3 (damage photo)",
+              "excerpt": "Close-up of bumper damage showing crack extending approximately 18 inches."
+            },
+            {
+              "document": "document 3 (damage photo)",
+              "excerpt": "Bumper partially detached on right side."
+            }
+          ]
+        },
+        {
+          "item": "Headlight assembly: replace",
+          "parts": 650,
+          "labor_hours": 1.0,
+          "labor": 150.0,
+          "refinish": 0,
+          "subtotal": 800.0,
+          "evidence": [
+            {
+              "document": "document 2 (damage photo)",
+              "excerpt": "Right headlight assembly broken."
+            }
+          ]
+        }
+      ],
+      "gross_estimate": 4300.0,
+      "deductible": 500,
+      "coverage_limit": 50000,
+      "net_payout": 3800.0,
+      "calculation": "min(max(0, $4,300 - $500), $50,000) = $3,800",
+      "not_assessed": [
+        {
+          "source": "claim description",
+          "excerpt": "Claimant reports back pain.",
+          "note": "Bodily injury is not priced under collision coverage; refer for separate review."
+        }
+      ],
+      "requires_human_appraisal": false
+    },
+    "estimated_payout": 3800.0,
+    "decision": "APPROVED",
+    "decision_reasoning": "Claim approved. Coverage verified under Event covered under collision coverage. Limit: $50,000. Deductible: $500.. Fraud score: 0/100 (low risk). Estimated payout: $3,800 (min(max(0, $4,300 - $500), $50,000) = $3,800). Not covered by this payment, referred separately: Claimant reports back pain.",
+    "decision_reason_codes": [
+      "COVERAGE_VERIFIED"
+    ],
+    "compliance_issues": []
+  },
+  "events": [
+    {
+      "t": 0.13,
+      "type": "agent_started",
+      "agent": "FNOLAgent"
+    },
+    {
+      "t": 7.54,
+      "type": "tool_call",
+      "agent": "FNOLAgent",
+      "tool": "process_fnol",
+      "args": {
+        "claim_data": {
+          "policy_number": "POL-2024-AUTO-78432",
+          "claimant": "Sarah Chen",
+          "date_of_loss": "2026-04-08",
+          "time_of_loss": "approx. 02:47",
+          "fnol_date": "2026-04-08",
+          "location": "I-95 Northbound, mile marker 42",
+          "claim_type": "auto",
+          "sub_type": "collision - rear-end (insured struck stopped vehicle)",
+          "description": "Rear-ended a stopped delivery truck on I-95 in heavy rain at approximately 2:47 AM. Front bumper cracked, headlight broken. Airbags did not deploy. Claimant reports back pain.",
+          "vehicle_damage": [
+            "Front bumper cracked (~18 in), partially detached on right side",
+            "Right headlight assembly broken",
+            "Paint transfer from delivery truck rear step"
+          ],
+          "conditions": {
+            "weather": "rain",
+            "road": "wet"
+          },
+          "police_report_number": "2026-04-08-5521",
+          "citations": "none",
+          "third_party_involved": true,
+          "third_party": "delivery truck (stopped)",
+          "policy_period_check": "Date of loss 2026-04-08 is within policy period 2025-01-15 to 2026-07-15",
+          "flags": [
+            "Possible bodily injury: claimant reports back pain, but police report states no injuries reported at scene. Policy lists only collision coverage, so injury may be outside coverage; needs review and possible medical documentation.",
+            "Insured struck stopped vehicle: possible third-party liability exposure for damage to delivery truck; policy shows collision coverage only.",
+            "Claimant gave time of loss (~2:47 AM); it is not on the claim form or in the police report summary."
+          ]
+        }
+      }
+    },
+    {
+      "t": 7.54,
+      "type": "tool_result",
+      "agent": "FNOLAgent",
+      "tool": "process_fnol",
+      "output": "FNOL processed. Claim CLM-2026-4B46E621. Type: auto."
+    },
+    {
+      "t": 11.08,
+      "type": "handoff",
+      "agent": "FNOLAgent",
+      "to": "DocumentParser",
+      "reason": "FNOL complete. Claim CLM-2026-4B46E621 created: auto collision. Sarah Chen rear-ended a stopped delivery truck on I-95 NB, mile marker 42, on 2026-04-08 at about 2:47 AM in rain on a wet road. The date of loss is inside the policy period. Please parse the submitted documents: the claim form, 2 damage photos, and police report #2026-04-08-5521. Points to check: (1) The claimant now reports back pain, but the police report says no injuries were reported at the scene. The policy lists only collision coverage, so bodily injury coverage needs review. (2) The insured struck the other vehicle, so the delivery truck owner may have a liability claim. (3) The time of loss is not in the claim form or the police report summary, so confirm it if possible."
+    },
+    {
+      "t": 11.09,
+      "type": "agent_started",
+      "agent": "DocumentParser"
+    },
+    {
+      "t": 11.98,
+      "type": "tool_call",
+      "agent": "DocumentParser",
+      "tool": "parse_documents",
+      "args": {}
+    },
+    {
+      "t": 11.98,
+      "type": "tool_result",
+      "agent": "DocumentParser",
+      "tool": "parse_documents",
+      "output": "Parsed 4 documents."
+    },
+    {
+      "t": 15.87,
+      "type": "handoff",
+      "agent": "DocumentParser",
+      "to": "CoverageAgent",
+      "reason": "Parsed all 4 documents for claim CLM-2026-4B46E621: the claim form, 2 damage photos, and police report #2026-04-08-5521. The documents are consistent. Sarah Chen rear-ended a stopped delivery truck on I-95 NB, mile marker 42, on 2026-04-08 in rain on a wet road. Damage: cracked front bumper (~18 in crack, partly detached on the right side), broken right headlight assembly, and paint transfer from the truck's rear step. No citations were issued. Please check coverage: (1) The date of loss is inside the policy period (2025-01-15 to 2026-07-15). The policy has collision coverage, a $50,000 limit and a $500 deductible. (2) Racing and intentional damage exclusions: nothing in the documents points to either. (3) The claimant reports back pain, but the police report says no injuries were reported at the scene. Bodily injury may not be covered under collision-only coverage. (4) The insured struck the other vehicle, so the truck owner may have a liability claim, and the policy may not cover it. (5) The time of loss (about 2:47 AM) comes only from the claimant. It is not in the documents."
+    },
+    {
+      "t": 15.88,
+      "type": "agent_started",
+      "agent": "CoverageAgent"
+    },
+    {
+      "t": 17.19,
+      "type": "tool_call",
+      "agent": "CoverageAgent",
+      "tool": "verify_coverage",
+      "args": {}
+    },
+    {
+      "t": 17.19,
+      "type": "tool_result",
+      "agent": "CoverageAgent",
+      "tool": "verify_coverage",
+      "output": "Coverage verified."
+    },
+    {
+      "t": 20.78,
+      "type": "handoff",
+      "agent": "CoverageAgent",
+      "to": "FraudScreener",
+      "reason": "Coverage verified for claim CLM-2026-4B46E621 (policy POL-2024-AUTO-78432, Sarah Chen). The vehicle damage falls under collision coverage. The date of loss, 2026-04-08, is inside the policy period. Limit $50,000, deductible $500. Neither exclusion (racing, intentional damage) is indicated. Open coverage issues: bodily injury (back pain) and the delivery truck owner's possible liability claim may not be covered under collision-only coverage, so an adjuster should review them. Please screen for fraud. Things to look at: (1) The back pain was reported after the fact. The police report says no injuries were reported at the scene and the airbags did not deploy. (2) The loss happened at about 2:47 AM, a time that comes only from the claimant. (3) The claim was reported the same day as the loss. There is no prior claims history. The photos and police report match the claim description."
+    },
+    {
+      "t": 20.79,
+      "type": "agent_started",
+      "agent": "FraudScreener"
+    },
+    {
+      "t": 22.17,
+      "type": "tool_call",
+      "agent": "FraudScreener",
+      "tool": "screen_for_fraud",
+      "args": {}
+    },
+    {
+      "t": 22.17,
+      "type": "tool_result",
+      "agent": "FraudScreener",
+      "tool": "screen_for_fraud",
+      "output": "Fraud screening complete. Score: 0/100."
+    },
+    {
+      "t": 26.89,
+      "type": "handoff",
+      "agent": "FraudScreener",
+      "to": "AssessmentAgent",
+      "reason": "Fraud screening complete for claim CLM-2026-4B46E621. Score: 0/100. Recommendation: PROCEED. No hard red flags. The claim was reported the same day as the loss, there is no prior claims history, the policy is well into its term (started 2025-01-15), and the photos and police report #2026-04-08-5521 match the claim description, including paint transfer from the truck. Soft items to note, not fraud indicators: (1) The back pain was reported after the accident. The police report says no injuries were reported at the scene and the airbags did not deploy. Ask for medical records before considering any injury part, and note that injury may not be covered under collision-only coverage. (2) The time of loss (about 2:47 AM) comes only from the claimant. Please estimate the payout for the vehicle damage under collision coverage: cracked front bumper (~18 in crack, partly detached on the right side), broken right headlight assembly, and paint transfer. Limit $50,000, deductible $500. Keep the injury and the delivery truck owner's possible liability claim out of the collision estimate unless coverage for them is confirmed."
+    },
+    {
+      "t": 26.9,
+      "type": "agent_started",
+      "agent": "AssessmentAgent"
+    },
+    {
+      "t": 28.86,
+      "type": "tool_call",
+      "agent": "AssessmentAgent",
+      "tool": "assess_damage",
+      "args": {}
+    },
+    {
+      "t": 28.86,
+      "type": "tool_result",
+      "agent": "AssessmentAgent",
+      "tool": "assess_damage",
+      "output": "{\n  \"line_items\": [\n    {\n      \"item\": \"Front bumper cover: replace\",\n      \"parts\": 1850,\n      \"labor_hours\": 9.0,\n      \"labor\": 1350.0,\n      \"refinish\": 300,\n      \"subtotal\": 3500.0,\n      \"evidence\": [\n        {\n          \"document\": \"document 2 (damage photo)\",\n          \"excerpt\": \"Front bumper cracked with visible impact marks.\"\n        },\n        {\n          \"document\": \"document 3 (damage photo)\",\n          \"excerpt\": \"Close-up of bumper damage showing crack extending approximately 18 inches.\"\n        },\n        {\n          \"document\": \"document 3 (damage photo)\",\n          \"excerpt\": \"Bumper partially detached on right side.\"\n        }\n      ]\n    },\n    {\n      \"item\": \"Headlight assembly: replace\",\n      \"parts\": 650,\n      \"labor_hours\": 1.0,\n      \"labor\": 150.0,\n      \"refinish\": 0,\n      \"subtotal\": 800.0,\n      \"evidence\": [\n        {\n          \"document\": \"document 2 (damage photo)\",\n          \"excerpt\": \"Right headlight assembly broken.\"\n        }\n      ]\n    }\n  ],\n  \"gross_estimate\": 4300.0,\n  \"deductible\": 500,\n  \"coverage_limit\": 50000,\n  \"net_payout\": 3800.0,\n  \"calculation\": \"min(max(0, $4,300 - $500), $50,000) = $3,800\",\n  \"not_assessed\": [\n    {\n      \"source\": \"claim description\",\n      \"excerpt\": \"Claimant reports back pain.\",\n      \"note\": \"Bodily injury is not priced under collision coverage; refer for separate review.\"\n    }\n  ],\n  \"requires_human_appraisal\": false\n}"
+    },
+    {
+      "t": 37.16,
+      "type": "handoff",
+      "agent": "AssessmentAgent",
+      "to": "DecisionAgent",
+      "reason": "Assessment complete for claim CLM-2026-4B46E621 (policy POL-2024-AUTO-78432, Sarah Chen, auto collision on I-95 NB, 2026-04-08). Line items, each backed by the damage photos: (1) Replace front bumper cover: parts $1,850 + labor 9.0 hrs $1,350 + refinish $300 = $3,500. Evidence: cracked bumper, ~18 in crack, partly detached on the right side. (2) Replace right headlight assembly: parts $650 + labor 1.0 hr $150 = $800. Evidence: broken right headlight. Gross estimate $4,300. Deductible $500. Limit $50,000. Net payout: min(max(0, $4,300 - $500), $50,000) = $3,800. No human appraisal required. Notes for the decision: (a) The paint transfer from the truck's rear step was not listed as its own line item. It may be covered by the bumper refinish, but that is not confirmed. (b) Not assessed: the claimant's back pain. Bodily injury is not priced under collision coverage, so refer it for separate review. The police report says no injuries were reported at the scene and the airbags did not deploy, so medical records would be needed. (c) The delivery truck owner may have a liability claim. That is outside this collision estimate and may not be covered under collision-only coverage. (d) Earlier steps: coverage verified (date of loss inside the policy period, no exclusions indicated). Fraud score 0/100, recommendation PROCEED. The time of loss (about 2:47 AM) comes only from the claimant."
+    },
+    {
+      "t": 37.18,
+      "type": "agent_started",
+      "agent": "DecisionAgent"
+    },
+    {
+      "t": 39.65,
+      "type": "tool_call",
+      "agent": "DecisionAgent",
+      "tool": "make_decision",
+      "args": {}
+    },
+    {
+      "t": 39.65,
+      "type": "tool_result",
+      "agent": "DecisionAgent",
+      "tool": "make_decision",
+      "output": "Decision: APPROVED."
+    },
+    {
+      "t": 47.35,
+      "type": "handoff",
+      "agent": "DecisionAgent",
+      "to": "ComplianceAgent",
+      "reason": "Decision recorded: APPROVED for claim CLM-2026-4B46E621 (policy POL-2024-AUTO-78432, Sarah Chen, auto collision on I-95 NB, 2026-04-08). Basis: coverage verified (date of loss inside the policy period 2025-01-15 to 2026-07-15, collision coverage applies, no racing or intentional damage exclusion indicated). Fraud score 0/100, recommendation PROCEED. Assessment supported by the damage photos: bumper cover replacement $3,500 + right headlight assembly replacement $800 = $4,300 gross. Minus the $500 deductible, the net payout is $3,800, well under the $50,000 limit. Approval covers vehicle damage under collision coverage only. Please check against regulations: (1) The claimant's back pain was not assessed and is not part of this approval. Refer it for separate review and ask for medical records. The police report says no injuries were reported at the scene and the airbags did not deploy. Make sure the claimant is told in writing how injury coverage stands so it doesn't look like an unexplained denial. (2) The delivery truck owner may have a liability claim. That is outside this decision and may not be covered under collision-only coverage, so check the notice duties. (3) The paint transfer was not priced as its own line item. Confirm the bumper refinish covers it. (4) The time of loss (about 2:47 AM) comes only from the claimant. (5) Check that payment timing and claimant notice requirements are met."
+    },
+    {
+      "t": 47.36,
+      "type": "agent_started",
+      "agent": "ComplianceAgent"
+    },
+    {
+      "t": 48.79,
+      "type": "tool_call",
+      "agent": "ComplianceAgent",
+      "tool": "validate_compliance",
+      "args": {}
+    },
+    {
+      "t": 48.79,
+      "type": "tool_result",
+      "agent": "ComplianceAgent",
+      "tool": "validate_compliance",
+      "output": "Decision validated against the built-in evidence checks."
+    },
+    {
+      "t": 59.55,
+      "type": "agent_message",
+      "agent": "ComplianceAgent",
+      "text": "I didn't block the decision: claim CLM-2026-4B46E621 is approved for **$3,800**, covering only the vehicle damage. It passed the system's automated evidence checks. That check isn't a legal compliance sign-off, and some of the requested checks weren't done, as listed below.\n\n**Why the approval stands**\n- **Every step finished:** the claim was opened, the documents were read, coverage was confirmed, fraud screening ran, the damage was priced and a decision was made.\n- **The claim is in force and covered:** the loss on 2026-04-08 falls inside the policy period (2025-01-15 to 2026-07-15). The collision coverage applies, and nothing points to racing or intentional damage.\n- **The payout is backed by photos:** bumper replacement ($3,500) plus right headlight ($800) comes to $4,300. After the $500 deductible, the payout is $3,800, well under the $50,000 limit.\n- **No fraud signs:** the fraud score was 0/100. The claim was reported the same day, there are no earlier claims, and the photos match the police report.\n- **No denial reason to check:** nothing was denied.\n\n**What still needs to happen**\n1. **Back pain:** this wasn't assessed and isn't part of the approval. Send it for separate review and ask for medical records. Tell the claimant in writing that the injury hasn't been decided and why. Otherwise it could look like a denial with no reason given.\n2. **Delivery truck owner:** the owner may make a liability claim. The policy lists only collision coverage, so liability coverage may not apply. Someone needs to work out what notices are owed to the insured and the truck owner.\n3. **Paint transfer:** it wasn't priced on its own. Confirm the bumper refinish covers it before paying.\n4. **Time of loss:** about 2:47 AM, which comes only from the claimant's account. It has little effect on this approval.\n\n**Not checked**\n- **Payment and notice deadlines:** I couldn't confirm the rules on payment timing or on what the claimant must be told. They depend on the state and need to be checked separately.\n- **Possible data gap:** the claim record I was given was empty, even though the automated checks passed. Make sure the decision and its reasoning were actually saved to the claim file."
+    },
+    {
+      "t": 59.58,
+      "type": "completed",
+      "claim": {
+        "claim_id": "CLM-2026-4B46E621",
+        "policyholder_name": "",
+        "policy_number": "POL-2024-AUTO-78432",
+        "claim_type": "auto",
+        "date_of_loss": "2026-04-08",
+        "description": "Rear-ended a stopped delivery truck on I-95 in heavy rain at approximately 2:47 AM. Front bumper cracked, headlight broken. Airbags did not deploy. Claimant reports back pain.",
+        "status": "approved",
+        "parsed_documents": [
+          {
+            "type": "claim_form",
+            "fields": {
+              "claimant": "Sarah Chen",
+              "date": "2026-04-08",
+              "location": "I-95 Northbound, mile marker 42",
+              "description": "Rear-end collision with delivery truck"
+            }
+          },
+          {
+            "type": "damage_photo",
+            "damage_description": "Front bumper cracked with visible impact marks. Right headlight assembly broken. Paint transfer from the delivery truck's rear step visible."
+          },
+          {
+            "type": "damage_photo",
+            "damage_description": "Close-up of bumper damage showing crack extending approximately 18 inches. Bumper partially detached on right side."
+          },
+          {
+            "type": "police_report",
+            "summary": "Report #2026-04-08-5521. Two-vehicle rear-end collision. Driver (Chen) struck stopped delivery vehicle. Weather: rain. Road conditions: wet. No citations issued. No injuries reported at scene."
+          }
+        ],
+        "audit_log": [
+          {
+            "timestamp": "2026-11-28T17:31:55.534062+00:00",
+            "agent": "FNOLAgent",
+            "action": "Claim created",
+            "detail": "ID: CLM-2026-4B46E621, Type: auto"
+          },
+          {
+            "timestamp": "2026-11-28T17:31:59.976925+00:00",
+            "agent": "DocumentParser",
+            "action": "Parsed 4 documents",
+            "detail": "Types: ['claim_form', 'damage_photo', 'damage_photo', 'police_report']"
+          },
+          {
+            "timestamp": "2026-11-28T17:32:05.187861+00:00",
+            "agent": "CoverageAgent",
+            "action": "Coverage: verified",
+            "detail": "Event covered under collision coverage. Limit: $50,000. Deductible: $500."
+          },
+          {
+            "timestamp": "2026-11-28T17:32:10.159552+00:00",
+            "agent": "FraudScreener",
+            "action": "Score: 0/100. Recommendation: proceed",
+            "detail": "Red flags: []"
+          },
+          {
+            "timestamp": "2026-11-28T17:32:16.854506+00:00",
+            "agent": "AssessmentAgent",
+            "action": "Estimated payout: $3,800",
+            "detail": "min(max(0, $4,300 - $500), $50,000) = $3,800"
+          },
+          {
+            "timestamp": "2026-11-28T17:32:27.640231+00:00",
+            "agent": "DecisionAgent",
+            "action": "Decision: APPROVED",
+            "detail": "Claim approved. Coverage verified under Event covered under collision coverage. Limit: $50,000. Deductible: $500.. Fraud score: 0/100 (low risk). Estimated payout: $3,800 (min(max(0, $4,300 - $500), $50,000) = $3,800). Not covered by this payment, referred separately: Claimant reports back pain."
+          },
+          {
+            "timestamp": "2026-11-28T17:32:36.778232+00:00",
+            "agent": "ComplianceAgent",
+            "action": "PASSED \u2014 evidence checks",
+            "detail": ""
+          }
+        ],
+        "damage_description": "Front bumper cracked with visible impact marks. Right headlight assembly broken. Paint transfer from the delivery truck's rear step visible. Close-up of bumper damage showing crack extending approximately 18 inches. Bumper partially detached on right side.",
+        "coverage_verified": true,
+        "applicable_limit": 50000,
+        "deductible": 500,
+        "exclusions_found": [],
+        "coverage_reasoning": "Event covered under collision coverage. Limit: $50,000. Deductible: $500.",
+        "coverage_reason_codes": [],
+        "coverage_evidence_complete": true,
+        "fraud_score": 0,
+        "red_flags": [],
+        "fraud_recommendation": "proceed",
+        "assessment": {
+          "line_items": [
+            {
+              "item": "Front bumper cover: replace",
+              "parts": 1850,
+              "labor_hours": 9.0,
+              "labor": 1350.0,
+              "refinish": 300,
+              "subtotal": 3500.0,
+              "evidence": [
+                {
+                  "document": "document 2 (damage photo)",
+                  "excerpt": "Front bumper cracked with visible impact marks."
+                },
+                {
+                  "document": "document 3 (damage photo)",
+                  "excerpt": "Close-up of bumper damage showing crack extending approximately 18 inches."
+                },
+                {
+                  "document": "document 3 (damage photo)",
+                  "excerpt": "Bumper partially detached on right side."
+                }
+              ]
+            },
+            {
+              "item": "Headlight assembly: replace",
+              "parts": 650,
+              "labor_hours": 1.0,
+              "labor": 150.0,
+              "refinish": 0,
+              "subtotal": 800.0,
+              "evidence": [
+                {
+                  "document": "document 2 (damage photo)",
+                  "excerpt": "Right headlight assembly broken."
+                }
+              ]
+            }
+          ],
+          "gross_estimate": 4300.0,
+          "deductible": 500,
+          "coverage_limit": 50000,
+          "net_payout": 3800.0,
+          "calculation": "min(max(0, $4,300 - $500), $50,000) = $3,800",
+          "not_assessed": [
+            {
+              "source": "claim description",
+              "excerpt": "Claimant reports back pain.",
+              "note": "Bodily injury is not priced under collision coverage; refer for separate review."
+            }
+          ],
+          "requires_human_appraisal": false
+        },
+        "estimated_payout": 3800.0,
+        "decision": "APPROVED",
+        "decision_reasoning": "Claim approved. Coverage verified under Event covered under collision coverage. Limit: $50,000. Deductible: $500.. Fraud score: 0/100 (low risk). Estimated payout: $3,800 (min(max(0, $4,300 - $500), $50,000) = $3,800). Not covered by this payment, referred separately: Claimant reports back pain.",
+        "decision_reason_codes": [
+          "COVERAGE_VERIFIED"
+        ],
+        "compliance_issues": []
+      },
+      "final_message": "I didn't block the decision: claim CLM-2026-4B46E621 is approved for **$3,800**, covering only the vehicle damage. It passed the system's automated evidence checks. That check isn't a legal compliance sign-off, and some of the requested checks weren't done, as listed below.\n\n**Why the approval stands**\n- **Every step finished:** the claim was opened, the documents were read, coverage was confirmed, fraud screening ran, the damage was priced and a decision was made.\n- **The claim is in force and covered:** the loss on 2026-04-08 falls inside the policy period (2025-01-15 to 2026-07-15). The collision coverage applies, and nothing points to racing or intentional damage.\n- **The payout is backed by photos:** bumper replacement ($3,500) plus right headlight ($800) comes to $4,300. After the $500 deductible, the payout is $3,800, well under the $50,000 limit.\n- **No fraud signs:** the fraud score was 0/100. The claim was reported the same day, there are no earlier claims, and the photos match the police report.\n- **No denial reason to check:** nothing was denied.\n\n**What still needs to happen**\n1. **Back pain:** this wasn't assessed and isn't part of the approval. Send it for separate review and ask for medical records. Tell the claimant in writing that the injury hasn't been decided and why. Otherwise it could look like a denial with no reason given.\n2. **Delivery truck owner:** the owner may make a liability claim. The policy lists only collision coverage, so liability coverage may not apply. Someone needs to work out what notices are owed to the insured and the truck owner.\n3. **Paint transfer:** it wasn't priced on its own. Confirm the bumper refinish covers it before paying.\n4. **Time of loss:** about 2:47 AM, which comes only from the claimant's account. It has little effect on this approval.\n\n**Not checked**\n- **Payment and notice deadlines:** I couldn't confirm the rules on payment timing or on what the claimant must be told. They depend on the state and need to be checked separately.\n- **Possible data gap:** the claim record I was given was empty, even though the automated checks passed. Make sure the decision and its reasoning were actually saved to the claim file."
+    }
+  ]
+}

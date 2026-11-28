@@ -1,0 +1,485 @@
+{
+  "scenario": "fraud_flags",
+  "model": "claude-opus-5-5",
+  "recorded_at": "2026-11-28T17:33:49.212569+00:00",
+  "attempts_needed": 1,
+  "claim": {
+    "claim_id": "CLM-2026-4CF3F751",
+    "policyholder_name": "",
+    "policy_number": "POL-2026-AUTO-55190",
+    "claim_type": "auto",
+    "date_of_loss": "2026-04-02",
+    "description": "Lost control at night on Route 9 and hit the guardrail. Front bumper torn off and left headlight smashed. No other vehicles involved.",
+    "status": "escalated",
+    "parsed_documents": [
+      {
+        "type": "claim_form",
+        "fields": {
+          "claimant": "Daniel Reyes",
+          "date": "2026-04-02",
+          "location": "Route 9 Southbound, near exit 14",
+          "description": "Single-vehicle collision with guardrail"
+        }
+      },
+      {
+        "type": "damage_photo",
+        "damage_description": "Front bumper torn off and lying beside the vehicle. Left headlight assembly smashed. Guardrail paint scraped along the driver side."
+      },
+      {
+        "type": "police_report",
+        "summary": "Report #2026-05-10-0871, filed 2026-05-10. Driver reports a single-vehicle collision with the guardrail on 2026-04-02. No witnesses. No injuries reported."
+      }
+    ],
+    "audit_log": [
+      {
+        "timestamp": "2026-11-28T17:32:52.448922+00:00",
+        "agent": "FNOLAgent",
+        "action": "Claim created",
+        "detail": "ID: CLM-2026-4CF3F751, Type: auto"
+      },
+      {
+        "timestamp": "2026-11-28T17:32:56.235029+00:00",
+        "agent": "DocumentParser",
+        "action": "Parsed 3 documents",
+        "detail": "Types: ['claim_form', 'damage_photo', 'police_report']"
+      },
+      {
+        "timestamp": "2026-11-28T17:33:00.449240+00:00",
+        "agent": "CoverageAgent",
+        "action": "Coverage: verified",
+        "detail": "Event covered under collision coverage. Limit: $40,000. Deductible: $1,000."
+      },
+      {
+        "timestamp": "2026-11-28T17:33:07.703695+00:00",
+        "agent": "FraudScreener",
+        "action": "Score: 60/100. Recommendation: investigate",
+        "detail": "Red flags: ['Claim filed 13 days after policy inception', '3 prior claims in 12 months', 'Claim reported 38 days after loss']"
+      },
+      {
+        "timestamp": "2026-11-28T17:33:16.714556+00:00",
+        "agent": "AssessmentAgent",
+        "action": "Estimated payout: $3,300",
+        "detail": "min(max(0, $4,300 - $1,000), $40,000) = $3,300"
+      },
+      {
+        "timestamp": "2026-11-28T17:33:29.378464+00:00",
+        "agent": "DecisionAgent",
+        "action": "Decision: ESCALATED",
+        "detail": "Claim escalated for fraud investigation. Fraud score: 60/100. Red flags: ['Claim filed 13 days after policy inception', '3 prior claims in 12 months', 'Claim reported 38 days after loss']."
+      },
+      {
+        "timestamp": "2026-11-28T17:33:38.318281+00:00",
+        "agent": "ComplianceAgent",
+        "action": "PASSED \u2014 evidence checks",
+        "detail": ""
+      }
+    ],
+    "damage_description": "Front bumper torn off and lying beside the vehicle. Left headlight assembly smashed. Guardrail paint scraped along the driver side.",
+    "coverage_verified": true,
+    "applicable_limit": 40000,
+    "deductible": 1000,
+    "exclusions_found": [],
+    "coverage_reasoning": "Event covered under collision coverage. Limit: $40,000. Deductible: $1,000.",
+    "coverage_reason_codes": [],
+    "coverage_evidence_complete": true,
+    "fraud_score": 60,
+    "red_flags": [
+      "Claim filed 13 days after policy inception",
+      "3 prior claims in 12 months",
+      "Claim reported 38 days after loss"
+    ],
+    "fraud_recommendation": "investigate",
+    "assessment": {
+      "line_items": [
+        {
+          "item": "Front bumper cover: replace",
+          "parts": 1850,
+          "labor_hours": 9.0,
+          "labor": 1350.0,
+          "refinish": 300,
+          "subtotal": 3500.0,
+          "evidence": [
+            {
+              "document": "document 2 (damage photo)",
+              "excerpt": "Front bumper torn off and lying beside the vehicle."
+            }
+          ]
+        },
+        {
+          "item": "Headlight assembly: replace",
+          "parts": 650,
+          "labor_hours": 1.0,
+          "labor": 150.0,
+          "refinish": 0,
+          "subtotal": 800.0,
+          "evidence": [
+            {
+              "document": "document 2 (damage photo)",
+              "excerpt": "Left headlight assembly smashed."
+            }
+          ]
+        }
+      ],
+      "gross_estimate": 4300.0,
+      "deductible": 1000,
+      "coverage_limit": 40000,
+      "net_payout": 3300.0,
+      "calculation": "min(max(0, $4,300 - $1,000), $40,000) = $3,300",
+      "not_assessed": [],
+      "requires_human_appraisal": false
+    },
+    "estimated_payout": 3300.0,
+    "decision": "ESCALATED",
+    "decision_reasoning": "Claim escalated for fraud investigation. Fraud score: 60/100. Red flags: ['Claim filed 13 days after policy inception', '3 prior claims in 12 months', 'Claim reported 38 days after loss'].",
+    "decision_reason_codes": [
+      "FRAUD_REVIEW_REQUIRED"
+    ],
+    "compliance_issues": []
+  },
+  "events": [
+    {
+      "t": 0.02,
+      "type": "agent_started",
+      "agent": "FNOLAgent"
+    },
+    {
+      "t": 4.87,
+      "type": "tool_call",
+      "agent": "FNOLAgent",
+      "tool": "process_fnol",
+      "args": {
+        "claim_data": {
+          "claimant_name": "Daniel Reyes",
+          "policy_number": "POL-2026-AUTO-55190",
+          "claim_type": "auto",
+          "sub_type": "collision - single vehicle",
+          "date_of_loss": "2026-04-02",
+          "fnol_date": "2026-05-10",
+          "location": "Route 9 Southbound, near exit 14",
+          "description": "Lost control at night on Route 9 and hit the guardrail. Front bumper torn off and left headlight smashed. No other vehicles involved.",
+          "injuries": "none reported",
+          "third_parties": "none",
+          "applicable_coverage": "collision coverage",
+          "submitted_documents": [
+            "claim_form",
+            "photo",
+            "police_report"
+          ],
+          "intake_notes": [
+            "Date of loss (2026-04-02) is 13 days after policy inception (2026-03-20).",
+            "FNOL and police report both filed 2026-05-10, 38 days after the date of loss.",
+            "No witnesses per police report.",
+            "3 prior auto claims in the past ~11 months (2025-06-14 $4,200; 2025-10-03 $6,800; 2026-01-22 $3,100), the most recent under a prior policy period, about 2 months before inception."
+          ]
+        }
+      }
+    },
+    {
+      "t": 4.87,
+      "type": "tool_result",
+      "agent": "FNOLAgent",
+      "tool": "process_fnol",
+      "output": "FNOL processed. Claim CLM-2026-4CF3F751. Type: auto."
+    },
+    {
+      "t": 7.91,
+      "type": "handoff",
+      "agent": "FNOLAgent",
+      "to": "DocumentParser",
+      "reason": "Claim CLM-2026-4CF3F751 (auto, single-vehicle collision, policy POL-2026-AUTO-55190) has been created. Please parse the claim form, photo, and police report. Intake notes for downstream review: loss happened 13 days after the policy started; the loss was reported 38 days late (FNOL and police report both filed 2026-05-10); no witnesses; 3 prior auto claims in about 11 months. Please check whether the documents agree on the date, location, and damage."
+    },
+    {
+      "t": 7.92,
+      "type": "agent_started",
+      "agent": "DocumentParser"
+    },
+    {
+      "t": 8.66,
+      "type": "tool_call",
+      "agent": "DocumentParser",
+      "tool": "parse_documents",
+      "args": {}
+    },
+    {
+      "t": 8.66,
+      "type": "tool_result",
+      "agent": "DocumentParser",
+      "tool": "parse_documents",
+      "output": "Parsed 3 documents."
+    },
+    {
+      "t": 11.84,
+      "type": "handoff",
+      "agent": "DocumentParser",
+      "to": "CoverageAgent",
+      "reason": "Documents for claim CLM-2026-4CF3F751 are parsed (claim form, photo, police report). They agree on the main facts: single-vehicle guardrail collision on 2026-04-02 on Route 9 Southbound near exit 14, front bumper torn off, left headlight smashed, no injuries, no other vehicles. Small difference: the photo shows guardrail paint scraped along the driver side, which the claimant's statement doesn't mention. Please check collision coverage under POL-2026-AUTO-55190 (limit $40,000, deductible $1,000; exclusions: racing, intentional damage). Points for review: loss was 13 days after policy inception (2026-03-20); FNOL and police report both filed 38 days after the loss (2026-05-10); no witnesses; 3 prior auto claims in about 11 months ($4,200, $6,800, $3,100)."
+    },
+    {
+      "t": 11.85,
+      "type": "agent_started",
+      "agent": "CoverageAgent"
+    },
+    {
+      "t": 12.87,
+      "type": "tool_call",
+      "agent": "CoverageAgent",
+      "tool": "verify_coverage",
+      "args": {}
+    },
+    {
+      "t": 12.87,
+      "type": "tool_result",
+      "agent": "CoverageAgent",
+      "tool": "verify_coverage",
+      "output": "Coverage verified."
+    },
+    {
+      "t": 18.64,
+      "type": "handoff",
+      "agent": "CoverageAgent",
+      "to": "FraudScreener",
+      "reason": "Coverage is verified for claim CLM-2026-4CF3F751 under POL-2026-AUTO-55190. The 2026-04-02 loss falls within the policy period (2026-03-20 to 2027-03-20). Single-vehicle guardrail collision is under collision coverage. Limit is $40,000, deductible $1,000. Nothing in the submitted documents shows the racing or intentional-damage exclusions apply. Coverage depends on these items not being found during screening. Fraud indicators to review: (1) the loss happened 13 days after the policy started; (2) the loss was reported 38 days late, and FNOL and the police report were both filed 2026-05-10, so the police report came from the driver after the fact, not from a response at the scene; (3) no witnesses, and the claimant says he lost control at night; (4) 3 prior auto claims in about 11 months ($4,200 on 2025-06-14, $6,800 on 2025-10-03, $3,100 on 2026-01-22). The most recent was about 2 months before this policy started, so ask whether it was disclosed at underwriting; (5) the photo shows guardrail paint scraped along the driver side, while the reported damage is front bumper and left headlight. Please check whether this damage pattern fits the account and whether any of the damage came before the policy."
+    },
+    {
+      "t": 18.64,
+      "type": "agent_started",
+      "agent": "FraudScreener"
+    },
+    {
+      "t": 20.12,
+      "type": "tool_call",
+      "agent": "FraudScreener",
+      "tool": "screen_for_fraud",
+      "args": {}
+    },
+    {
+      "t": 20.12,
+      "type": "tool_result",
+      "agent": "FraudScreener",
+      "tool": "screen_for_fraud",
+      "output": "Fraud screening complete. Score: 60/100."
+    },
+    {
+      "t": 26.47,
+      "type": "handoff",
+      "agent": "FraudScreener",
+      "to": "AssessmentAgent",
+      "reason": "Fraud screening is done for CLM-2026-4CF3F751. Score: 60/100 (elevated). Recommendation: INVESTIGATE (refer to SIU) before paying anything. Red flags: (1) loss happened 13 days after the policy started on 2026-03-20; (2) loss reported 38 days late, with FNOL and police report both filed 2026-05-10, so the police report is only the driver's own account after the fact; (3) no witnesses, single vehicle, at night; (4) 3 prior auto claims in about 11 months, totaling $14,100 ($4,200, $6,800, $3,100). The latest was about 2 months before inception, so check whether it was disclosed at underwriting; (5) the photo shows guardrail scraping along the driver side, which the reported front bumper and left headlight damage doesn't explain. Need to rule out damage from before the policy or left over from earlier claims. You can prepare a payout estimate (collision coverage, $40,000 limit, $1,000 deductible), but mark it provisional. It should be held until SIU finishes. Suggested checks: a field appraisal comparing the damage to photos from earlier claims, guardrail repair records from the Route 9 / exit 14 highway authority, telematics or tow and repair records for 2026-04-02, and an underwriting check on what was disclosed about prior claims."
+    },
+    {
+      "t": 26.48,
+      "type": "agent_started",
+      "agent": "AssessmentAgent"
+    },
+    {
+      "t": 29.14,
+      "type": "tool_call",
+      "agent": "AssessmentAgent",
+      "tool": "assess_damage",
+      "args": {}
+    },
+    {
+      "t": 29.14,
+      "type": "tool_result",
+      "agent": "AssessmentAgent",
+      "tool": "assess_damage",
+      "output": "{\n  \"line_items\": [\n    {\n      \"item\": \"Front bumper cover: replace\",\n      \"parts\": 1850,\n      \"labor_hours\": 9.0,\n      \"labor\": 1350.0,\n      \"refinish\": 300,\n      \"subtotal\": 3500.0,\n      \"evidence\": [\n        {\n          \"document\": \"document 2 (damage photo)\",\n          \"excerpt\": \"Front bumper torn off and lying beside the vehicle.\"\n        }\n      ]\n    },\n    {\n      \"item\": \"Headlight assembly: replace\",\n      \"parts\": 650,\n      \"labor_hours\": 1.0,\n      \"labor\": 150.0,\n      \"refinish\": 0,\n      \"subtotal\": 800.0,\n      \"evidence\": [\n        {\n          \"document\": \"document 2 (damage photo)\",\n          \"excerpt\": \"Left headlight assembly smashed.\"\n        }\n      ]\n    }\n  ],\n  \"gross_estimate\": 4300.0,\n  \"deductible\": 1000,\n  \"coverage_limit\": 40000,\n  \"net_payout\": 3300.0,\n  \"calculation\": \"min(max(0, $4,300 - $1,000), $40,000) = $3,300\",\n  \"not_assessed\": [],\n  \"requires_human_appraisal\": false\n}"
+    },
+    {
+      "t": 36.08,
+      "type": "handoff",
+      "agent": "AssessmentAgent",
+      "to": "DecisionAgent",
+      "reason": "Assessment for CLM-2026-4CF3F751 is done. PROVISIONAL estimate: front bumper cover replacement $3,500 (parts $1,850, 9.0 labor hrs $1,350, refinish $300) and left headlight assembly replacement $800 (parts $650, 1.0 labor hr $150), both supported by the damage photo. Gross $4,300, minus $1,000 deductible, = net $3,300 (well under the $40,000 limit). Calculation: min(max(0, $4,300 - $1,000), $40,000) = $3,300. CAVEATS: (1) The tool marked requires_human_appraisal = false and not_assessed = [], but the photo also shows guardrail paint scraped along the driver side. That damage is not priced or explained, and it doesn't fit cleanly with front-end-only damage. A physical appraisal is still needed. (2) Fraud screening scored 60/100 with an INVESTIGATE / SIU referral. Red flags: loss 13 days after inception; reported 38 days late; police report filed the same day as FNOL and based only on the driver's account; no witnesses at night; 3 prior auto claims ($14,100) in about 11 months, the latest about 2 months before inception. RECOMMENDATION: do not approve or pay now. Refer to SIU and hold the $3,300 provisional estimate until the investigation and field appraisal confirm the damage happened on 2026-04-02 and is not from before the policy or left over from earlier claims. Also check underwriting disclosure of prior claims and guardrail repair records for Route 9 / exit 14."
+    },
+    {
+      "t": 36.09,
+      "type": "agent_started",
+      "agent": "DecisionAgent"
+    },
+    {
+      "t": 41.8,
+      "type": "tool_call",
+      "agent": "DecisionAgent",
+      "tool": "make_decision",
+      "args": {}
+    },
+    {
+      "t": 41.8,
+      "type": "tool_result",
+      "agent": "DecisionAgent",
+      "tool": "make_decision",
+      "output": "Decision: ESCALATED."
+    },
+    {
+      "t": 49.73,
+      "type": "handoff",
+      "agent": "DecisionAgent",
+      "to": "ComplianceAgent",
+      "reason": "Decision for CLM-2026-4CF3F751 (Daniel Reyes, POL-2026-AUTO-55190, single-vehicle guardrail collision on 2026-04-02): ESCALATED (not approved, not denied). Reasoning: Coverage is verified. The loss is within the policy period and under collision coverage, with no exclusion shown so far. The provisional net estimate is $3,300 ($4,300 gross for front bumper and left headlight, minus $1,000 deductible; limit $40,000). Fraud score is 60/100 with an SIU referral. Red flags: loss 13 days after inception; reported 38 days late, with the police report filed the same day as FNOL and based only on the driver's account; no witnesses, at night; 3 prior auto claims totaling $14,100 in about 11 months, the latest about 2 months before inception (underwriting disclosure to be checked). The driver-side guardrail scraping in the photo is not explained or priced, so a physical appraisal is needed even though the tool said none was required. Pending actions: SIU investigation, field appraisal comparing damage to photos from earlier claims, Route 9 / exit 14 guardrail repair records, tow, repair, or telematics records for 2026-04-02, and an underwriting disclosure check. Payment is held until these are resolved. Please confirm this escalation meets regulations, including fair-claims-handling timelines for acknowledgment, investigation, and decision, and that the claimant is told in writing about the investigation and any request for more information."
+    },
+    {
+      "t": 49.74,
+      "type": "agent_started",
+      "agent": "ComplianceAgent"
+    },
+    {
+      "t": 50.74,
+      "type": "tool_call",
+      "agent": "ComplianceAgent",
+      "tool": "validate_compliance",
+      "args": {}
+    },
+    {
+      "t": 50.74,
+      "type": "tool_result",
+      "agent": "ComplianceAgent",
+      "tool": "validate_compliance",
+      "output": "Decision validated against the built-in evidence checks."
+    },
+    {
+      "t": 61.62,
+      "type": "agent_message",
+      "agent": "ComplianceAgent",
+      "text": "I'm not vetoing claim **CLM-2026-4CF3F751**. The decision to **escalate it and hold payment** passed the built-in evidence checks. Those checks are not a legal compliance review, so the regulatory points you asked about are not confirmed yet.\n\n**Why I'm not blocking it**\n- **Denial reasons:** None to check. The claim wasn't denied. It's paused because of real red flags, which is the cautious choice.\n- **Reasoning:** Each step's findings back the decision.\n  - The loss date (2026-04-02) falls within the policy period, and collision coverage applies.\n  - Nothing shows that the racing or intentional-damage exclusions apply, so there was no basis to deny.\n  - The estimated payout is $3,300 ($4,300 in repairs minus the $1,000 deductible), well under the $40,000 limit.\n  - The fraud score is 60/100, with five specific red flags:\n    - the loss was 13 days after the policy started\n    - it was reported 38 days after the loss\n    - the police report was filed the same day as the claim and only records the driver's account\n    - there were no witnesses\n    - there were three earlier auto claims, totaling $14,100, in about 11 months\n- **Steps completed:** Intake, document review, coverage check, fraud screening, damage estimate and decision all ran in order.\n\n**What still needs to happen**\n1. **The payout figure isn't final.** The damage photo also shows guardrail scraping along the driver's side, which the $4,300 doesn't include and doesn't fit damage limited to the front of the car. The estimating tool said no in-person inspection was needed, but one is.\n2. **Deadlines are not confirmed.** I haven't checked the fair-claims-handling deadlines for acknowledging, investigating and deciding the claim. Someone with the state's rules needs to set these dates, and an investigation doesn't stop them.\n3. **The claimant must be told in writing.** Mr. Reyes should get a dated letter saying the claim is under investigation and listing the documents we need. Nothing shows this has been sent.\n4. **A denial would need a new review.** If the investigation leads to a denial, it must cite specific policy wording or evidence. Being late to report or having many past claims isn't enough by itself. Any denial or reduced payment must go back through compliance.\n\n**Next steps:** Refer the claim to the fraud investigation unit and schedule the in-person inspection. Request the guardrail repair records and the tow, repair and vehicle tracking records for 2026-04-02, and check what he disclosed about past claims when he bought the policy. Also confirm the state deadlines and send the written notice to the claimant."
+    },
+    {
+      "t": 61.63,
+      "type": "completed",
+      "claim": {
+        "claim_id": "CLM-2026-4CF3F751",
+        "policyholder_name": "",
+        "policy_number": "POL-2026-AUTO-55190",
+        "claim_type": "auto",
+        "date_of_loss": "2026-04-02",
+        "description": "Lost control at night on Route 9 and hit the guardrail. Front bumper torn off and left headlight smashed. No other vehicles involved.",
+        "status": "escalated",
+        "parsed_documents": [
+          {
+            "type": "claim_form",
+            "fields": {
+              "claimant": "Daniel Reyes",
+              "date": "2026-04-02",
+              "location": "Route 9 Southbound, near exit 14",
+              "description": "Single-vehicle collision with guardrail"
+            }
+          },
+          {
+            "type": "damage_photo",
+            "damage_description": "Front bumper torn off and lying beside the vehicle. Left headlight assembly smashed. Guardrail paint scraped along the driver side."
+          },
+          {
+            "type": "police_report",
+            "summary": "Report #2026-05-10-0871, filed 2026-05-10. Driver reports a single-vehicle collision with the guardrail on 2026-04-02. No witnesses. No injuries reported."
+          }
+        ],
+        "audit_log": [
+          {
+            "timestamp": "2026-11-28T17:32:52.448922+00:00",
+            "agent": "FNOLAgent",
+            "action": "Claim created",
+            "detail": "ID: CLM-2026-4CF3F751, Type: auto"
+          },
+          {
+            "timestamp": "2026-11-28T17:32:56.235029+00:00",
+            "agent": "DocumentParser",
+            "action": "Parsed 3 documents",
+            "detail": "Types: ['claim_form', 'damage_photo', 'police_report']"
+          },
+          {
+            "timestamp": "2026-11-28T17:33:00.449240+00:00",
+            "agent": "CoverageAgent",
+            "action": "Coverage: verified",
+            "detail": "Event covered under collision coverage. Limit: $40,000. Deductible: $1,000."
+          },
+          {
+            "timestamp": "2026-11-28T17:33:07.703695+00:00",
+            "agent": "FraudScreener",
+            "action": "Score: 60/100. Recommendation: investigate",
+            "detail": "Red flags: ['Claim filed 13 days after policy inception', '3 prior claims in 12 months', 'Claim reported 38 days after loss']"
+          },
+          {
+            "timestamp": "2026-11-28T17:33:16.714556+00:00",
+            "agent": "AssessmentAgent",
+            "action": "Estimated payout: $3,300",
+            "detail": "min(max(0, $4,300 - $1,000), $40,000) = $3,300"
+          },
+          {
+            "timestamp": "2026-11-28T17:33:29.378464+00:00",
+            "agent": "DecisionAgent",
+            "action": "Decision: ESCALATED",
+            "detail": "Claim escalated for fraud investigation. Fraud score: 60/100. Red flags: ['Claim filed 13 days after policy inception', '3 prior claims in 12 months', 'Claim reported 38 days after loss']."
+          },
+          {
+            "timestamp": "2026-11-28T17:33:38.318281+00:00",
+            "agent": "ComplianceAgent",
+            "action": "PASSED \u2014 evidence checks",
+            "detail": ""
+          }
+        ],
+        "damage_description": "Front bumper torn off and lying beside the vehicle. Left headlight assembly smashed. Guardrail paint scraped along the driver side.",
+        "coverage_verified": true,
+        "applicable_limit": 40000,
+        "deductible": 1000,
+        "exclusions_found": [],
+        "coverage_reasoning": "Event covered under collision coverage. Limit: $40,000. Deductible: $1,000.",
+        "coverage_reason_codes": [],
+        "coverage_evidence_complete": true,
+        "fraud_score": 60,
+        "red_flags": [
+          "Claim filed 13 days after policy inception",
+          "3 prior claims in 12 months",
+          "Claim reported 38 days after loss"
+        ],
+        "fraud_recommendation": "investigate",
+        "assessment": {
+          "line_items": [
+            {
+              "item": "Front bumper cover: replace",
+              "parts": 1850,
+              "labor_hours": 9.0,
+              "labor": 1350.0,
+              "refinish": 300,
+              "subtotal": 3500.0,
+              "evidence": [
+                {
+                  "document": "document 2 (damage photo)",
+                  "excerpt": "Front bumper torn off and lying beside the vehicle."
+                }
+              ]
+            },
+            {
+              "item": "Headlight assembly: replace",
+              "parts": 650,
+              "labor_hours": 1.0,
+              "labor": 150.0,
+              "refinish": 0,
+              "subtotal": 800.0,
+              "evidence": [
+                {
+                  "document": "document 2 (damage photo)",
+                  "excerpt": "Left headlight assembly smashed."
+                }
+              ]
+            }
+          ],
+          "gross_estimate": 4300.0,
+          "deductible": 1000,
+          "coverage_limit": 40000,
+          "net_payout": 3300.0,
+          "calculation": "min(max(0, $4,300 - $1,000), $40,000) = $3,300",
+          "not_assessed": [],
+          "requires_human_appraisal": false
+        },
+        "estimated_payout": 3300.0,
+        "decision": "ESCALATED",
+        "decision_reasoning": "Claim escalated for fraud investigation. Fraud score: 60/100. Red flags: ['Claim filed 13 days after policy inception', '3 prior claims in 12 months', 'Claim reported 38 days after loss'].",
+        "decision_reason_codes": [
+          "FRAUD_REVIEW_REQUIRED"
+        ],
+        "compliance_issues": []
+      },
+      "final_message": "I'm not vetoing claim **CLM-2026-4CF3F751**. The decision to **escalate it and hold payment** passed the built-in evidence checks. Those checks are not a legal compliance review, so the regulatory points you asked about are not confirmed yet.\n\n**Why I'm not blocking it**\n- **Denial reasons:** None to check. The claim wasn't denied. It's paused because of real red flags, which is the cautious choice.\n- **Reasoning:** Each step's findings back the decision.\n  - The loss date (2026-04-02) falls within the policy period, and collision coverage applies.\n  - Nothing shows that the racing or intentional-damage exclusions apply, so there was no basis to deny.\n  - The estimated payout is $3,300 ($4,300 in repairs minus the $1,000 deductible), well under the $40,000 limit.\n  - The fraud score is 60/100, with five specific red flags:\n    - the loss was 13 days after the policy started\n    - it was reported 38 days after the loss\n    - the police report was filed the same day as the claim and only records the driver's account\n    - there were no witnesses\n    - there were three earlier auto claims, totaling $14,100, in about 11 months\n- **Steps completed:** Intake, document review, coverage check, fraud screening, damage estimate and decision all ran in order.\n\n**What still needs to happen**\n1. **The payout figure isn't final.** The damage photo also shows guardrail scraping along the driver's side, which the $4,300 doesn't include and doesn't fit damage limited to the front of the car. The estimating tool said no in-person inspection was needed, but one is.\n2. **Deadlines are not confirmed.** I haven't checked the fair-claims-handling deadlines for acknowledging, investigating and deciding the claim. Someone with the state's rules needs to set these dates, and an investigation doesn't stop them.\n3. **The claimant must be told in writing.** Mr. Reyes should get a dated letter saying the claim is under investigation and listing the documents we need. Nothing shows this has been sent.\n4. **A denial would need a new review.** If the investigation leads to a denial, it must cite specific policy wording or evidence. Being late to report or having many past claims isn't enough by itself. Any denial or reduced payment must go back through compliance.\n\n**Next steps:** Refer the claim to the fraud investigation unit and schedule the in-person inspection. Request the guardrail repair records and the tow, repair and vehicle tracking records for 2026-04-02, and check what he disclosed about past claims when he bought the policy. Also confirm the state deadlines and send the written notice to the claimant."
+    }
+  ]
+}

@@ -2,3 +2,14 @@
 .venv/
 .ipynb_checkpoints/
 __pycache__/
+.DS_Store
+
+# Demo UI
+web/node_modules/
+web/dist/
+data/demo.db
+.playwright-mcp/
+web/*.tsbuildinfo
+
+# Personal notes
+insurance-ai-agents.md
