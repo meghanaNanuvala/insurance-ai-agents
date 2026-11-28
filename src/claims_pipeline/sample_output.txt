@@ -1,0 +1,118 @@
+# Captured live run: python -m src.claims_pipeline.run (claude-opus-5-5, 2026-11-28)
+# Agent wording varies between runs; the payout math is deterministic.
+# Known intermittent failures are listed under "Next steps" in 01_claims_pipeline.ipynb.
+
+Processing auto collision claim...
+
+
+==================================================
+  Agent: FNOLAgent
+==================================================
+
+==================================================
+  Agent: DocumentParser
+==================================================
+
+==================================================
+  Agent: CoverageAgent
+==================================================
+
+==================================================
+  Agent: FraudScreener
+==================================================
+
+==================================================
+  Agent: AssessmentAgent
+==================================================
+
+==================================================
+  Agent: DecisionAgent
+==================================================
+
+==================================================
+  Agent: ComplianceAgent
+==================================================
+I didn't veto the decision. Claim **CLM-2026-04109644** (Sarah Chen, policy POL-2024-AUTO-78432) is approved for **$3,800** under collision coverage, and it passed the built-in evidence checks. Those checks aren't a legal compliance sign-off. I also couldn't confirm the three items the decision step asked me to check (listed at the end).
+
+**Why the approval holds up:**
+- **Policy dates:** the crash on 2026-04-08 falls inside the policy period (2025-01-15 to 2026-07-15).
+- **Exclusions:** nothing points to racing or intentional damage.
+- **Documents agree:** the photos, police report #2026-04-08-5521 and claim form describe the same damage.
+- **Fraud check:** score 0/100, with no prior claims and the claim reported the same day.
+- **Every pipeline step finished:** intake, document review, coverage, fraud screening, damage estimate and decision.
+
+**Payout:**
+
+| Repair | Amount |
+|---|---|
+| Front bumper replacement (parts, labor and paint) | $3,500 |
+| Right headlight replacement | $800 |
+| Total | $4,300 |
+| Minus deductible | −$500 |
+| **Payout** | **$3,800** |
+
+The $50,000 limit doesn't come into play. Each repair matches the damage shown in the photos.
+
+**Still open before the claim is closed:**
+1. **Written notice to the claimant.** Her back pain isn't covered: the policy lists only collision coverage, with no injury or medical coverage. Damage to the delivery truck isn't covered either, since there's no liability coverage. She needs to be told this in writing and the injury referred for separate review. Nothing shows this notice has been sent.
+2. **Payment timing and itemized estimate.** It hasn't been checked whether payment is going out within the required time, or whether she will get the itemized estimate.
+3. **Policy number.** It has a "2024" prefix, but the policy started in 2025 and runs an unusual 18 months. Fraud screening judged this an administrative quirk; underwriting can confirm if needed.
+
+Two more points:
+- **The injury may come back as a claim.** She reported back pain at the first report, but the police report says no injuries at the scene and there are no medical records. If she has other coverage or files an injury claim later, it should be handled as a separate claim.
+- **The other driver may file a claim.** She hit a stopped delivery truck, so the trucking company could claim against her.
+
+============================================================
+  AUDIT TRAIL
+============================================================
+  [2026-11-28T17:27:41.180827+00:00] FNOLAgent: Claim created
+  [2026-11-28T17:27:46.219808+00:00] DocumentParser: Parsed 4 documents
+  [2026-11-28T17:27:53.478049+00:00] CoverageAgent: Coverage: verified
+  [2026-11-28T17:28:02.480219+00:00] FraudScreener: Score: 0/100. Recommendation: proceed
+  [2026-11-28T17:28:12.121138+00:00] AssessmentAgent: Estimated payout: $3,800
+  [2026-11-28T17:28:19.946955+00:00] DecisionAgent: Decision: APPROVED
+  [2026-11-28T17:28:26.306215+00:00] ComplianceAgent: PASSED — evidence checks
+I didn't veto the decision. Claim **CLM-2026-04109644** (Sarah Chen, policy POL-2024-AUTO-78432) is approved for **$3,800** under collision coverage, and it passed the built-in evidence checks. Those checks aren't a legal compliance sign-off. I also couldn't confirm the three items the decision step asked me to check (listed at the end).
+
+**Why the approval holds up:**
+- **Policy dates:** the crash on 2026-04-08 falls inside the policy period (2025-01-15 to 2026-07-15).
+- **Exclusions:** nothing points to racing or intentional damage.
+- **Documents agree:** the photos, police report #2026-04-08-5521 and claim form describe the same damage.
+- **Fraud check:** score 0/100, with no prior claims and the claim reported the same day.
+- **Every pipeline step finished:** intake, document review, coverage, fraud screening, damage estimate and decision.
+
+**Payout:**
+
+| Repair | Amount |
+|---|---|
+| Front bumper replacement (parts, labor and paint) | $3,500 |
+| Right headlight replacement | $800 |
+| Total | $4,300 |
+| Minus deductible | −$500 |
+| **Payout** | **$3,800** |
+
+The $50,000 limit doesn't come into play. Each repair matches the damage shown in the photos.
+
+**Still open before the claim is closed:**
+1. **Written notice to the claimant.** Her back pain isn't covered: the policy lists only collision coverage, with no injury or medical coverage. Damage to the delivery truck isn't covered either, since there's no liability coverage. She needs to be told this in writing and the injury referred for separate review. Nothing shows this notice has been sent.
+2. **Payment timing and itemized estimate.** It hasn't been checked whether payment is going out within the required time, or whether she will get the itemized estimate.
+3. **Policy number.** It has a "2024" prefix, but the policy started in 2025 and runs an unusual 18 months. Fraud screening judged this an administrative quirk; underwriting can confirm if needed.
+
+Two more points:
+- **The injury may come back as a claim.** She reported back pain at the first report, but the police report says no injuries at the scene and there are no medical records. If she has other coverage or files an injury claim later, it should be handled as a separate claim.
+- **The other driver may file a claim.** She hit a stopped delivery truck, so the trucking company could claim against her.
+
+============================================================
+  PAYOUT BREAKDOWN
+============================================================
+  Front bumper cover: replace: parts $1,850 + labor 9.0h x $150 + refinish $300 = $3,500
+      <- document 2 (damage photo): "Front bumper cracked with visible impact marks."
+      <- document 3 (damage photo): "Close-up of bumper damage showing crack extending approximately 18 inches."
+      <- document 3 (damage photo): "Bumper partially detached on right side."
+  Headlight assembly: replace: parts $650 + labor 1.0h x $150 + refinish $0 = $800
+      <- document 2 (damage photo): "Right headlight assembly broken."
+
+  min(max(0, $4,300 - $500), $50,000) = $3,800
+
+  NOT ASSESSED (claim description): "Claimant reports back pain."
+      Bodily injury is not priced under collision coverage; refer for separate review.

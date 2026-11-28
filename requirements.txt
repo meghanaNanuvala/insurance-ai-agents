@@ -1,0 +1,15 @@
+# Jupyter kernel for running the notebooks in VS Code
+ipykernel==7.4.0
+
+# LlamaIndex multi-agent workflows + Anthropic Claude LLM
+llama-index==0.14.26
+llama-index-llms-anthropic==0.13.0
+# Pinned below 2.x: anthropic 2.0 turned MessageParam into a Union, which
+# llama-index-llms-anthropic 0.13.0 can't instantiate (TypeError at first call)
+anthropic[bedrock,vertex]==1.17.0
+
+# Typed contracts between agents
+pydantic==2.14.4
+
+# Loads ANTHROPIC_API_KEY from .env
+python-dotenv==1.2.4
