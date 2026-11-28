@@ -67,6 +67,19 @@ Sample claims are in `src/claims_pipeline/scenarios.py`: a standard rear-end col
 You can also run either from the command line:
 `python -m src.claims_pipeline.run fraud_flags`.
 
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+The tests run the real pipeline logic (coverage, fraud scoring, payout math,
+decisions, the compliance checks, underwriting rules) and the demo API in replay
+mode. They never call Claude, so they need no API key and cost nothing.
+GitHub Actions runs them, plus a type-check and build of the frontend, on every
+push to `main` and every pull request.
+
 ## Note on workflow iteration limits
 
 The seven-agent pipeline needs more workflow iterations than LlamaIndex's
